@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Gabriel Ponthieu</title>
+  <meta name="description" content="Contactez Gabriel Ponthieu, développeur web freelance à Lyon. Réponse sous 24h. Premier échange gratuit.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three":         "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="loading">
+
+  <div class="grain"></div>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div class="mesh-bg"></div>
+
+  <div id="preloader">
+    <span class="pre-logo">GP</span>
+    <div class="pre-bar"><div class="pre-fill"></div></div>
+    <span class="pre-num">0%</span>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-pill">
+      <a href="index.html" class="nav-logo">GP</a>
+      <ul class="nav-links">
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Démarrer →</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay">
+    <a href="about.html">À propos</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- CONTACT PAGE SPLIT -->
+  <main class="contact-page">
+    <!-- LEFT: INFO -->
+    <div class="contact-left">
+      <div>
+        <div class="eyebrow fade-up">Contact</div>
+        <h1 class="contact-h fade-up" data-delay="60">
+          Parlons de<br>votre projet.
+        </h1>
+
+        <div class="c-detail fade-up" data-delay="110">
+          <div class="c-detail-icon">✉</div>
+          <div>
+            <div class="c-detail-label">Email</div>
+            <div class="c-detail-value">
+              <a href="mailto:gabrielponthieu@ecam.fr">gabrielponthieu@ecam.fr</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-detail fade-up" data-delay="145">
+          <div class="c-detail-icon">☎</div>
+          <div>
+            <div class="c-detail-label">Téléphone</div>
+            <div class="c-detail-value">
+              <a href="tel:0760475800">07 60 47 58 00</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="c-detail fade-up" data-delay="175">
+          <div class="c-detail-icon">⌖</div>
+          <div>
+            <div class="c-detail-label">Localisation</div>
+            <div class="c-detail-value">Lyon, France — déplacements possibles</div>
+          </div>
+        </div>
+
+        <div class="c-detail fade-up" data-delay="205">
+          <div class="c-detail-icon">in</div>
+          <div>
+            <div class="c-detail-label">LinkedIn</div>
+            <div class="c-detail-value">
+              <a href="https://www.linkedin.com/in/gabriel-ponthieu-50b153263/" target="_blank" rel="noopener">gabriel-ponthieu</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up" data-delay="240">
+        <span class="c-avail">
+          <span class="badge-dot" style="background:#3ecf8e"></span>
+          Disponible pour de nouveaux projets
+        </span>
+        <p style="margin-top:16px;font-size:0.82rem;color:var(--muted);line-height:1.7;max-width:320px">
+          Réponse garantie sous 24h. Premier échange de 30 minutes gratuit pour analyser votre besoin.
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="contact-right">
+      <div class="form-title fade-up">Envoyez-moi un message.</div>
+
+      <form id="contact-form" novalidate>
+        <div class="f-row">
+          <div class="f-field fade-up" data-delay="60">
+            <label class="f-label" for="fname">Prénom</label>
+            <input class="f-input" type="text" id="fname" name="fname" placeholder="Sophie" required>
+          </div>
+          <div class="f-field fade-up" data-delay="80">
+            <label class="f-label" for="lname">Nom</label>
+            <input class="f-input" type="text" id="lname" name="lname" placeholder="Blanchard" required>
+          </div>
+        </div>
+
+        <div class="f-field fade-up" data-delay="100">
+          <label class="f-label" for="email">Email professionnel</label>
+          <input class="f-input" type="email" id="email" name="email" placeholder="contact@cabinet-blanchard.fr" required>
+        </div>
+
+        <div class="f-field fade-up" data-delay="120">
+          <label class="f-label" for="phone">Téléphone</label>
+          <input class="f-input" type="tel" id="phone" name="phone" placeholder="04 78 XX XX XX">
+        </div>
+
+        <div class="f-field fade-up" data-delay="140">
+          <label class="f-label" for="service">Service souhaité</label>
+          <select class="f-select" id="service" name="service">
+            <option value="">Choisir un service…</option>
+            <option value="vitrine">Site Vitrine Professionnel</option>
+            <option value="ecommerce">Boutique E-Commerce</option>
+            <option value="seo">Référencement SEO</option>
+            <option value="app">Application Web</option>
+            <option value="other">Autre / Je ne sais pas encore</option>
+          </select>
+        </div>
+
+        <div class="f-field fade-up" data-delay="160">
+          <label class="f-label" for="budget">Budget envisagé</label>
+          <select class="f-select" id="budget" name="budget">
+            <option value="">Choisir une fourchette…</option>
+            <option value="less1k">Moins de 1 000 €</option>
+            <option value="1k2k">1 000 € – 2 000 €</option>
+            <option value="2k5k">2 000 € – 5 000 €</option>
+            <option value="5kplus">Plus de 5 000 €</option>
+            <option value="unknown">Je ne sais pas encore</option>
+          </select>
+        </div>
+
+        <div class="f-field fade-up" data-delay="180">
+          <label class="f-label" for="message">Décrivez votre projet</label>
+          <textarea class="f-textarea" id="message" name="message" rows="5" placeholder="Parlez-moi de votre activité, de vos objectifs, de votre délai idéal…" required></textarea>
+        </div>
+
+        <div class="fade-up" data-delay="200">
+          <button type="submit" class="f-submit">Envoyer le message</button>
+          <p class="f-note">Réponse garantie sous 24h · Données confidentielles</p>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-wrap">
+      <div class="eyebrow fade-up">FAQ</div>
+      <h2 class="about-h fade-up" data-delay="60" style="font-size:clamp(2.5rem,4vw,4rem);margin-bottom:40px">Questions fréquentes.</h2>
+
+      <div class="faq-item fade-up">
+        <div class="faq-q">
+          <span>Quel est votre délai de livraison ?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Un site vitrine est livré en 2 à 4 semaines selon la complexité. Une boutique e-commerce prend 4 à 6 semaines. Pour les applications web sur mesure, le délai est défini lors du devis. Je respecte toujours les délais annoncés — c'est une question de confiance.</p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up" data-delay="40">
+        <div class="faq-q">
+          <span>Comment se passe le paiement ?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          <p>30% à la commande, 40% à la livraison du prototype, 30% à la mise en ligne. Pour les projets SEO mensuels, facturation en début de mois. Paiement par virement bancaire. Un contrat clair est signé avant tout démarrage.</p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up" data-delay="80">
+        <div class="faq-q">
+          <span>Proposez-vous la maintenance après livraison ?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Oui. Je propose des forfaits de maintenance mensuelle (mises à jour, sauvegardes, corrections, petites modifications) à partir de 80 €/mois. Pendant les 3 premiers mois après livraison, les corrections de bugs sont gratuites.</p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up" data-delay="120">
+        <div class="faq-q">
+          <span>Travaillez-vous uniquement à Lyon ?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Non. Je travaille avec des clients partout en France. La majorité de nos échanges se fait à distance (visioconférence, email). Je me déplace sur Lyon et région Auvergne-Rhône-Alpes pour les rendez-vous importants.</p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up" data-delay="160">
+        <div class="faq-q">
+          <span>Je n'ai pas de contenu ni de textes, pouvez-vous m'aider ?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Oui. Je peux rédiger les textes de votre site en tenant compte de votre activité et des mots-clés SEO importants pour votre secteur. Ce service est facturé en supplément. Je travaille aussi avec des photographes professionnels lyonnais si vous avez besoin de visuels.</p>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up" data-delay="200">
+        <div class="faq-q">
+          <span>Mon site actuel est mal référencé — pouvez-vous y remédier sans le refaire ?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">
+          <p>Absolument. Je commence par un audit SEO complet de votre site existant, puis je propose un plan d'action priorisé. Beaucoup de problèmes de référencement se règlent sans refonte — balises manquantes, vitesse, contenu optimisé, netlinking. Contactez-moi pour un diagnostic gratuit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <span class="footer-brand-logo">GP</span>
+        <p class="footer-tagline">Développeur web freelance à Lyon. Sites et applications qui font la différence.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="about.html">À propos</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0760475800">07 60 47 58 00</a></li>
+            <li><a href="mailto:gabrielponthieu@ecam.fr">gabrielponthieu@ecam.fr</a></li>
+            <li><a href="https://www.linkedin.com/in/gabriel-ponthieu-50b153263/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Gabriel Ponthieu. Tous droits réservés.</span>
+      <span>Lyon, France</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

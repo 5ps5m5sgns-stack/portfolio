@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio — Gabriel Ponthieu</title>
+  <meta name="description" content="Réalisations web pour avocats, notaires, experts-comptables et professions libérales à Lyon. Sites vitrine, e-commerce et applications.">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three":         "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="loading">
+
+  <div class="grain"></div>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div class="mesh-bg"></div>
+
+  <div id="preloader">
+    <span class="pre-logo">GP</span>
+    <div class="pre-bar"><div class="pre-fill"></div></div>
+    <span class="pre-num">0%</span>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-pill">
+      <a href="index.html" class="nav-logo">GP</a>
+      <ul class="nav-links">
+        <li><a href="about.html">À propos</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Démarrer →</a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="nav-overlay">
+    <a href="about.html">À propos</a>
+    <a href="services.html">Services</a>
+    <a href="portfolio.html">Portfolio</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div class="ph-bg" style="background-image:url('https://images.unsplash.com/photo-1754039984985-ef607d80113a?auto=format&fit=crop&w=1600&h=900&q=80')"></div>
+    <div class="page-header-content">
+      <div class="eyebrow fade-up">Portfolio</div>
+      <h1 class="page-h fade-up" data-delay="60">Réalisations<br>récentes.</h1>
+      <p class="page-sub fade-up" data-delay="120">22 projets livrés. Des sites qui travaillent pour vous, même quand vous dormez.</p>
+    </div>
+  </header>
+
+  <!-- PORTFOLIO PAGE -->
+  <main class="pf-page">
+    <!-- FILTERS -->
+    <div class="pf-filters">
+      <button class="pf-filter active" data-filter="all">Tout voir</button>
+      <button class="pf-filter" data-filter="vitrine">Site Vitrine</button>
+      <button class="pf-filter" data-filter="ecommerce">E-Commerce</button>
+      <button class="pf-filter" data-filter="seo">SEO</button>
+      <button class="pf-filter" data-filter="app">Application</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="pf-grid">
+
+      <div class="pf-card fade-up" data-cat="vitrine">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1767972159871-b9f5d320be2b?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">Site Vitrine · Droit</div>
+          <div class="pf-card-name">Cabinet Meynard</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">WordPress</span>
+            <span class="pf-tag">SEO</span>
+            <span class="pf-tag">Lyon 2e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-delay="60" data-cat="vitrine">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1764231467852-b609a742e082?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">Site Vitrine · Notariat</div>
+          <div class="pf-card-name">Blanchard &amp; Fils, Notaires</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">WordPress</span>
+            <span class="pf-tag">Réservation</span>
+            <span class="pf-tag">Villeurbanne</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-delay="110" data-cat="seo">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1664382951020-41874ae61a44?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">SEO &amp; Vitrine · Comptabilité</div>
+          <div class="pf-card-name">Rousset Expert-Comptable</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">WordPress</span>
+            <span class="pf-tag">SEO avancé</span>
+            <span class="pf-tag">Grenoble</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-cat="ecommerce">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1603706580932-6befcf7d8521?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">E-Commerce · Santé</div>
+          <div class="pf-card-name">Pharmacie du Confluent</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">WooCommerce</span>
+            <span class="pf-tag">Stripe</span>
+            <span class="pf-tag">Lyon 2e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-delay="60" data-cat="vitrine">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1483366774565-c783b9f70e2c?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">Portfolio · Architecture</div>
+          <div class="pf-card-name">Lemaire &amp; Dumont Architectes</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">React</span>
+            <span class="pf-tag">GSAP</span>
+            <span class="pf-tag">Lyon 6e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-delay="110" data-cat="vitrine">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1715249792894-43ad23412d3d?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">Vitrine &amp; Réservation</div>
+          <div class="pf-card-name">Le Bouchon Lyonnais</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">WordPress</span>
+            <span class="pf-tag">Réservation</span>
+            <span class="pf-tag">Lyon 5e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-cat="app">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1517120026326-d87759a7b63b?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">Application Web · Santé</div>
+          <div class="pf-card-name">Espace Patient Dr. Vidal</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">React</span>
+            <span class="pf-tag">Node.js</span>
+            <span class="pf-tag">Lyon 3e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-delay="60" data-cat="ecommerce">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1462396240927-52058a6a84ec?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">Vitrine &amp; SEO · Immobilier</div>
+          <div class="pf-card-name">Agence Dupré Immobilier</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">WordPress</span>
+            <span class="pf-tag">SEO local</span>
+            <span class="pf-tag">Lyon 7e</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pf-card fade-up" data-delay="110" data-cat="seo">
+        <div class="pf-card-img" style="background-image:url('https://images.unsplash.com/photo-1628372095387-017d1099fc19?auto=format&fit=crop&w=900&h=700&q=80')"></div>
+        <div class="pf-card-overlay"></div>
+        <div class="pf-card-info">
+          <div class="pf-card-cat">SEO · Médecine générale</div>
+          <div class="pf-card-name">Cabinet Dr. Martin</div>
+          <div class="pf-card-tags">
+            <span class="pf-tag">SEO</span>
+            <span class="pf-tag">Google My Business</span>
+            <span class="pf-tag">Lyon 9e</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- CTA FULL -->
+  <section class="cta-full">
+    <div class="cta-full-bg" style="background-image:url('https://images.unsplash.com/photo-1682249301492-c117bddca579?auto=format&fit=crop&w=1600&h=900&q=80')"></div>
+    <div class="cta-full-inner">
+      <div class="eyebrow fade-up">Votre projet est différent</div>
+      <h2 class="cta-h fade-up" data-delay="60">Créons quelque<br>chose ensemble.</h2>
+      <p class="cta-sub fade-up" data-delay="110">Chaque site que je construis est unique. Le vôtre le sera aussi.</p>
+      <div class="cta-btns fade-up" data-delay="160">
+        <a href="contact.html" class="btn-gold">Démarrer un projet →</a>
+        <a href="services.html" class="btn-arrow">Voir les tarifs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <span class="footer-brand-logo">GP</span>
+        <p class="footer-tagline">Développeur web freelance à Lyon. Sites et applications qui font la différence.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="about.html">À propos</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="portfolio.html">Portfolio</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:0760475800">07 60 47 58 00</a></li>
+            <li><a href="mailto:gabrielponthieu@ecam.fr">gabrielponthieu@ecam.fr</a></li>
+            <li><a href="https://www.linkedin.com/in/gabriel-ponthieu-50b153263/" target="_blank" rel="noopener">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Gabriel Ponthieu. Tous droits réservés.</span>
+      <span>Lyon, France</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ponthieu Digital — Sites web pour professions d'exception</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=Geist:wght@300..700&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: #FDF9F0; color: #1A2E3D; font-family: "Geist", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  details summary::-webkit-details-marker { display: none; }
+
+  /* Utility classes */
+  .display { font-family: "Newsreader", "Source Serif 4", Georgia, serif; font-weight: 400; letter-spacing: -0.025em; }
+  .ui { font-family: "Geist", "Inter", system-ui, sans-serif; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+  .glass {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.7);
+  }
+
+  /* Page visibility */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── REVEAL ON SCROLL ─── */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(44px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+  [data-reveal][data-delay="1"] { transition-delay: 0.08s; }
+  [data-reveal][data-delay="2"] { transition-delay: 0.16s; }
+  [data-reveal][data-delay="3"] { transition-delay: 0.24s; }
+  [data-reveal][data-delay="4"] { transition-delay: 0.32s; }
+  [data-reveal][data-delay="5"] { transition-delay: 0.40s; }
+  [data-reveal][data-delay="6"] { transition-delay: 0.48s; }
+  /* Hero : entrée immédiate au chargement */
+  .hero-content { animation: heroRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes heroRise {
+    from { opacity: 0; transform: translateY(36px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── NAV ─── */
+  .site-header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-circle {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE9B8, #F5C977 50%, #E89B5B);
+    box-shadow: 0 0 24px rgba(245,201,119,0.6);
+    flex-shrink: 0;
+  }
+  .logo-text { font-size: 22px; letter-spacing: -0.015em; color: #1A2E3D; }
+  .logo-text em { font-style: italic; color: #5A8C7B; }
+  .site-nav {
+    display: flex; gap: 28px; font-size: 13px;
+    padding: 12px 24px; border-radius: 999px; color: #1A2E3D;
+    list-style: none;
+  }
+  .site-nav li { cursor: pointer; transition: color 0.15s; }
+  .site-nav li:hover, .site-nav li.active { color: #1E4A8C; font-weight: 600; }
+  .btn-cta {
+    background: #1A2E3D; color: #FDF9F0;
+    padding: 12px 22px; border-radius: 999px; border: none;
+    font-size: 13px; letter-spacing: 0.02em; cursor: pointer;
+    font-family: "Geist", sans-serif; transition: opacity 0.15s;
+  }
+  .btn-cta:hover { opacity: 0.85; }
+
+  /* ─── STAR SVG ─── */
+  .star-shape {
+    width: 14px; height: 14px;
+    background: #F5C977;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    display: inline-block;
+  }
+
+  /* ─── HOME: HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 920px;
+    padding: 0 48px 80px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .hero-bg svg { width: 100%; height: 100%; }
+  .hero-header {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 0 0;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    margin-top: 100px; max-width: 880px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 16px; border-radius: 999px; font-size: 12px; color: #1A2E3D;
+    margin-bottom: 36px;
+  }
+  .hero-badge-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: #5A8C7B;
+    box-shadow: 0 0 0 4px rgba(90,140,123,0.2); flex-shrink: 0;
+  }
+  .hero-h1 {
+    font-size: 116px; line-height: 0.94; margin: 0; letter-spacing: -0.035em; font-weight: 400;
+  }
+  .hero-h1 .blue { font-style: italic; color: #1E4A8C; }
+  .hero-h1 .ochre { font-style: italic; color: #E89B5B; }
+  .hero-p {
+    font-size: 19px; line-height: 1.55; color: #3A4D5C; margin-top: 36px; max-width: 560px;
+  }
+  .hero-btns { display: flex; gap: 14px; align-items: center; margin-top: 48px; }
+  .btn-primary {
+    background: #1A2E3D; color: #FDF9F0;
+    padding: 20px 32px; border-radius: 999px; border: none;
+    font-size: 15px; letter-spacing: 0.02em; cursor: pointer;
+    font-family: "Geist", sans-serif;
+    box-shadow: 0 8px 24px rgba(26,46,61,0.18);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(26,46,61,0.22); }
+  .btn-secondary {
+    background: transparent; color: #1A2E3D;
+    padding: 20px 28px; border-radius: 999px;
+    border: 1px solid rgba(26,46,61,0.25); font-size: 15px;
+    letter-spacing: 0.02em; cursor: pointer; font-family: "Geist", sans-serif;
+    transition: background 0.15s;
+  }
+  .btn-secondary:hover { background: rgba(26,46,61,0.04); }
+  .hero-trust { display: flex; gap: 16px; margin-top: 64px; }
+  .trust-card { padding: 14px 20px; border-radius: 16px; display: flex; align-items: center; gap: 12px; }
+  .trust-avatars { display: flex; }
+  .trust-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid #FDF9F0; margin-left: -10px;
+  }
+  .trust-avatar:first-child { margin-left: 0; }
+  .trust-label { font-size: 13px; font-weight: 500; color: #1A2E3D; }
+  .trust-stars { font-size: 11px; color: #5A6B7A; margin-top: 2px; }
+  .trust-avail { padding: 14px 20px; border-radius: 16px; font-size: 13px; color: #1A2E3D; display: flex; align-items: center; gap: 10px; }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #5A8C7B; }
+
+  /* ─── HOME: LOGOS ─── */
+  .logos-bar {
+    padding: 48px;
+    border-top: 1px solid rgba(26,46,61,0.08);
+    display: flex; justify-content: space-between; align-items: center; gap: 32px;
+    flex-wrap: wrap;
+  }
+  .logos-label { font-size: 11px; letter-spacing: 0.15em; color: rgba(26,46,61,0.5); white-space: nowrap; }
+  .logo-item-serif { font-family: "Newsreader", serif; font-size: 22px; font-style: italic; color: rgba(26,46,61,0.5); letter-spacing: -0.01em; }
+  .logo-item-sans { font-family: "Geist", sans-serif; font-size: 14px; font-weight: 600; color: rgba(26,46,61,0.5); letter-spacing: 0.18em; }
+
+  /* ─── HOME: SERVICES ─── */
+  .services-section { padding: 140px 48px; }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+  .services-tagline { font-size: 11px; letter-spacing: 0.15em; color: #5A8C7B; margin-bottom: 16px; }
+  .services-h2 { font-size: 72px; line-height: 1; letter-spacing: -0.025em; }
+  .services-h2 em { font-style: italic; color: #1E4A8C; }
+  .services-sub { font-size: 14px; color: #5A6B7A; max-width: 340px; line-height: 1.6; }
+  .services-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+  .service-card {
+    border-radius: 24px; padding: 32px; display: flex; flex-direction: column;
+    justify-content: space-between; position: relative; overflow: hidden;
+  }
+  .service-card-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.5); margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .service-card-icon.dark { background: rgba(255,255,255,0.12); }
+  .service-card-title { font-size: 28px; font-weight: 400; margin-bottom: 14px; letter-spacing: -0.02em; }
+  .service-card-title.big { font-size: 36px; }
+  .service-card-desc { font-size: 14.5px; line-height: 1.55; color: rgba(26,46,61,0.72); }
+  .service-card-desc.dark { color: rgba(253,249,240,0.78); }
+  .service-card-footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(26,46,61,0.12);
+    font-size: 12px; letter-spacing: 0.04em; display: flex; justify-content: space-between;
+  }
+  .service-card-footer.dark { border-top-color: rgba(255,255,255,0.15); }
+  .service-card-footer .tag { color: #1E4A8C; }
+  .service-card-footer .tag.gold { color: #F5C977; }
+
+  /* ─── HOME: PORTFOLIO MOSAIC ─── */
+  .portfolio-section {
+    padding: 120px 48px; background: #F5EFE0;
+    position: relative; overflow: hidden;
+  }
+  .portfolio-section-bg {
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,201,119,0.27), transparent 70%);
+    pointer-events: none;
+  }
+  .portfolio-header {
+    position: relative; display: flex; justify-content: space-between;
+    align-items: flex-end; margin-bottom: 64px;
+  }
+  .portfolio-tagline { font-size: 11px; letter-spacing: 0.15em; color: #E89B5B; margin-bottom: 16px; }
+  .portfolio-h2 { font-size: 80px; line-height: 0.95; letter-spacing: -0.03em; }
+  .portfolio-h2 em { font-style: italic; color: #1E4A8C; }
+  .btn-outlined {
+    background: transparent; padding: 16px 24px; border-radius: 999px;
+    border: 1px solid rgba(26,46,61,0.25); font-size: 14px; cursor: pointer;
+    font-family: "Geist", sans-serif; color: #1A2E3D; transition: background 0.15s;
+  }
+  .btn-outlined:hover { background: rgba(26,46,61,0.04); }
+  .portfolio-masonry { columns: 4; column-gap: 20px; position: relative; }
+  .portfolio-item { break-inside: avoid; margin-bottom: 20px; }
+  .portfolio-card { position: relative; border-radius: 20px; overflow: hidden; }
+  .portfolio-mockup {
+    position: absolute; inset: 20px; background: #FDF9F0;
+    border-radius: 12px; padding: 16px; display: flex; flex-direction: column;
+  }
+  .mockup-tabs {
+    display: flex; align-items: center; gap: 6px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(26,46,61,0.08);
+  }
+  .mockup-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(26,46,61,0.2); }
+  .mockup-url { font-size: 10px; margin-left: 8px; letter-spacing: -0.01em; font-family: "Newsreader", serif; }
+  .mockup-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding-top: 16px; }
+  .mockup-name-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .mockup-name { font-size: 9px; font-family: "Newsreader", serif; letter-spacing: -0.01em; color: #1A2E3D; }
+  .mockup-nav-items { display: flex; gap: 8px; }
+  .mockup-nav-item { font-size: 7px; color: rgba(26,46,61,0.5); font-family: "Geist", sans-serif; }
+  .mockup-headline { flex: 1; display: flex; align-items: center; padding: 20px 0; }
+  .mockup-word { font-family: "Newsreader", serif; line-height: 1; color: #1A2E3D; letter-spacing: -0.025em; }
+  .mockup-cta { display: flex; gap: 8px; align-items: center; }
+  .mockup-cta-bar { height: 16px; flex: 1; border-radius: 999px; }
+  .mockup-cta-btn { height: 16px; width: 36px; border-radius: 999px; }
+  .portfolio-tag {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 9px; color: #FDF9F0; background: rgba(26,46,61,0.6);
+    padding: 4px 10px; border-radius: 999px; letter-spacing: 0.1em;
+    backdrop-filter: blur(8px); font-family: "JetBrains Mono", monospace;
+  }
+  .portfolio-item-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-top: 14px; padding: 0 4px;
+  }
+  .portfolio-item-title { font-size: 17px; font-family: "Newsreader", serif; letter-spacing: -0.01em; }
+  .portfolio-item-sub { font-size: 12px; color: rgba(26,46,61,0.55); margin-top: 2px; font-family: "Geist", sans-serif; }
+  .portfolio-arrow { font-size: 16px; color: #1A2E3D; }
+
+  /* ─── HOME: TESTIMONIALS ─── */
+  .testimonials-section { padding: 140px 48px; background: #FDF9F0; }
+  .testimonials-tagline { font-size: 11px; letter-spacing: 0.15em; color: #5A8C7B; margin-bottom: 16px; }
+  .testimonials-h2 { font-size: 72px; line-height: 1; letter-spacing: -0.025em; max-width: 1000px; margin-bottom: 64px; }
+  .testimonials-h2 em { font-style: italic; color: #E89B5B; }
+  .testimonials-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+  .testimonial-card {
+    background: #FFFFFF; border-radius: 24px; padding: 32px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 1px 0 rgba(26,46,61,0.04), 0 12px 32px rgba(26,46,61,0.05);
+  }
+  .testimonial-card.big { grid-row: span 2; }
+  .stars { display: flex; gap: 4px; margin-bottom: 20px; }
+  .testimonial-quote { font-size: 17px; line-height: 1.4; font-weight: 400; letter-spacing: -0.01em; color: #1A2E3D; font-family: "Newsreader", serif; }
+  .testimonial-quote.big { font-size: 30px; }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 12px;
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(26,46,61,0.08);
+  }
+  .testimonial-card.big .testimonial-author { margin-top: 48px; }
+  .author-avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; }
+  .author-name { font-size: 14px; font-weight: 500; font-family: "Geist", sans-serif; }
+  .author-role { font-size: 12px; color: rgba(26,46,61,0.6); margin-top: 2px; font-family: "Geist", sans-serif; }
+
+  /* ─── HOME: ABOUT ─── */
+  .about-section {
+    padding: 140px 48px; background: #1A2E3D; color: #FDF9F0;
+    position: relative; overflow: hidden;
+  }
+  .about-bg-glow {
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,201,119,0.35), transparent 70%);
+    pointer-events: none;
+  }
+  .about-grid { position: relative; display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: center; }
+  .about-portrait {
+    position: relative; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden;
+  }
+  .about-portrait svg { width: 100%; height: 100%; display: block; }
+  .about-portrait-label {
+    position: absolute; bottom: 20px; left: 24px; color: #FDF9F0;
+    font-size: 10px; letter-spacing: 0.15em; line-height: 1.6;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .about-tagline { font-size: 11px; letter-spacing: 0.15em; color: #F5C977; margin-bottom: 24px; }
+  .about-h2 { font-size: 72px; line-height: 1; letter-spacing: -0.025em; }
+  .about-h2 em { font-style: italic; color: #F5C977; }
+  .about-p { font-size: 17px; line-height: 1.7; color: rgba(253,249,240,0.78); margin-top: 36px; max-width: 580px; }
+  .about-stats { display: flex; gap: 56px; margin-top: 48px; }
+  .stat-num { font-size: 56px; color: #F5C977; letter-spacing: -0.03em; font-family: "Newsreader", serif; line-height: 1; }
+  .stat-label { font-size: 12px; color: rgba(253,249,240,0.6); margin-top: 4px; font-family: "Geist", sans-serif; }
+
+  /* ─── HOME: CTA ─── */
+  .cta-section { padding: 160px 48px; position: relative; overflow: hidden; }
+  .cta-bg { position: absolute; inset: 0; z-index: 0; }
+  .cta-bg svg { width: 100%; height: 100%; }
+  .cta-content { position: relative; text-align: center; max-width: 880px; margin: 0 auto; }
+  .cta-tagline { font-size: 11px; letter-spacing: 0.15em; color: #5A8C7B; margin-bottom: 24px; }
+  .cta-h2 { font-size: 96px; line-height: 0.95; letter-spacing: -0.035em; }
+  .cta-h2 em { font-style: italic; color: #1E4A8C; }
+  .cta-p { font-size: 18px; color: #3A4D5C; margin-top: 32px; line-height: 1.6; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; margin-top: 48px; }
+  .btn-cta-final {
+    background: #1A2E3D; color: #FDF9F0;
+    padding: 22px 36px; border-radius: 999px; border: none;
+    font-size: 15px; letter-spacing: 0.02em; cursor: pointer;
+    font-family: "Geist", sans-serif;
+    box-shadow: 0 12px 32px rgba(26,46,61,0.2);
+    transition: transform 0.15s;
+  }
+  .btn-cta-final:hover { transform: translateY(-2px); }
+  .btn-cta-email {
+    background: #FFFFFF; color: #1A2E3D;
+    padding: 22px 36px; border-radius: 999px;
+    border: 1px solid rgba(26,46,61,0.15); font-size: 15px;
+    letter-spacing: 0.02em; cursor: pointer; font-family: "Geist", sans-serif;
+  }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    padding: 48px;
+    border-top: 1px solid rgba(26,46,61,0.08);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 20px;
+  }
+  .footer-logo { display: flex; align-items: center; gap: 12px; }
+  .footer-logo-circle {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE9B8, #F5C977 50%, #E89B5B);
+  }
+  .footer-logo-text { font-size: 18px; font-family: "Newsreader", serif; }
+  .footer-logo-text em { font-style: italic; color: #5A8C7B; }
+  .footer-links { display: flex; gap: 32px; font-size: 13px; color: rgba(26,46,61,0.6); }
+
+  /* ─── SERVICES PAGE ─── */
+  #page-services { background: #FDF9F0; }
+  .services-hero { padding: 100px 48px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: flex-end; }
+  .services-hero-h1 { font-size: 96px; line-height: 0.95; letter-spacing: -0.035em; }
+  .services-hero-h1 em.blue { font-style: italic; color: #1E4A8C; }
+  .services-hero-h1 em.ochre { font-style: italic; color: #E89B5B; }
+  .services-hero-right { }
+  .services-hero-p { font-size: 17px; line-height: 1.7; color: #3A4D5C; max-width: 540px; }
+  .services-meta { display: flex; gap: 32px; margin-top: 32px; }
+  .meta-key { font-size: 10px; color: #5A8C7B; letter-spacing: 0.15em; font-family: "JetBrains Mono", monospace; }
+  .meta-val { font-size: 24px; font-family: "Newsreader", serif; margin-top: 4px; }
+  .services-detail { padding: 40px 48px 120px; }
+  .service-row {
+    display: grid; grid-template-columns: 120px 1.4fr 1fr 1fr; gap: 48px;
+    padding: 56px 0; border-top: 1px solid rgba(26,46,61,0.12); align-items: start;
+  }
+  .service-row-num { font-size: 64px; line-height: 1; letter-spacing: -0.04em; font-family: "Newsreader", serif; }
+  .service-row-title { font-size: 40px; font-weight: 400; margin-bottom: 18px; letter-spacing: -0.02em; font-family: "Newsreader", serif; }
+  .service-row-desc { font-size: 16px; line-height: 1.6; color: #3A4D5C; }
+  .includes-label { font-size: 11px; color: #5A8C7B; letter-spacing: 0.1em; margin-bottom: 16px; font-family: "JetBrains Mono", monospace; }
+  .includes-list { list-style: none; font-size: 13.5px; line-height: 1.7; }
+  .includes-list li { display: flex; gap: 10px; margin-bottom: 6px; }
+  .includes-list li span.dash { margin-top: 2px; }
+  .includes-list li span.text { color: #3A4D5C; }
+  .price-card { background: #FFFFFF; border-radius: 16px; padding: 24px; box-shadow: 0 1px 0 rgba(26,46,61,0.04), 0 12px 32px rgba(26,46,61,0.05); }
+  .price-label { font-size: 10px; color: #5A8C7B; letter-spacing: 0.15em; margin-bottom: 8px; font-family: "JetBrains Mono", monospace; }
+  .price-val { font-size: 26px; font-family: "Newsreader", serif; letter-spacing: -0.02em; }
+  .price-delay-label { font-size: 10px; color: #5A8C7B; letter-spacing: 0.15em; margin-top: 24px; margin-bottom: 8px; font-family: "JetBrains Mono", monospace; }
+  .price-delay-val { font-size: 18px; font-family: "Newsreader", serif; }
+  .btn-devis {
+    margin-top: 28px; width: 100%; color: #FFFFFF; padding: 14px 0;
+    border: none; border-radius: 999px; font-size: 13px; letter-spacing: 0.02em;
+    cursor: pointer; font-family: "Geist", sans-serif; transition: opacity 0.15s;
+  }
+  .btn-devis:hover { opacity: 0.85; }
+
+  /* Process section */
+  .process-section { padding: 120px 48px; background: #1A2E3D; color: #FDF9F0; }
+  .process-tagline { font-size: 11px; letter-spacing: 0.15em; color: #F5C977; margin-bottom: 16px; }
+  .process-h2 { font-size: 64px; line-height: 1; letter-spacing: -0.025em; max-width: 900px; margin-bottom: 64px; }
+  .process-h2 em { font-style: italic; color: #F5C977; }
+  .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .process-step { padding-top: 24px; border-top: 1px solid rgba(245,201,119,0.3); }
+  .process-num { font-size: 56px; color: #F5C977; letter-spacing: -0.04em; line-height: 1; font-family: "Newsreader", serif; }
+  .process-title { font-size: 22px; margin-top: 32px; margin-bottom: 12px; letter-spacing: -0.01em; font-family: "Newsreader", serif; }
+  .process-desc { font-size: 13.5px; line-height: 1.6; color: rgba(253,249,240,0.7); }
+  .process-dur { font-size: 10px; color: #F5C977; letter-spacing: 0.1em; margin-top: 24px; font-family: "JetBrains Mono", monospace; }
+
+  /* FAQ section */
+  .faq-section { padding: 120px 48px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 80px; align-items: start; }
+  .faq-left-tagline { font-size: 11px; letter-spacing: 0.15em; color: #5A8C7B; margin-bottom: 16px; }
+  .faq-h2 { font-size: 56px; line-height: 1; letter-spacing: -0.025em; }
+  .faq-h2 em { font-style: italic; color: #1E4A8C; }
+  .faq-contact-hint { font-size: 15px; color: #3A4D5C; margin-top: 24px; line-height: 1.7; }
+  .faq-contact-hint a { color: #1E4A8C; }
+  details { border-top: 1px solid rgba(26,46,61,0.12); padding: 28px 0; }
+  details:last-of-type { border-bottom: 1px solid rgba(26,46,61,0.12); }
+  details summary {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; list-style: none; user-select: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  .faq-q { font-size: 22px; letter-spacing: -0.01em; font-family: "Newsreader", serif; }
+  .faq-icon { font-size: 18px; color: #5A8C7B; flex-shrink: 0; transition: transform 0.2s; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  .faq-a { font-size: 14.5px; line-height: 1.7; color: #3A4D5C; margin-top: 16px; max-width: 720px; }
+
+  /* ─── CONTACT PAGE ─── */
+  #page-contact { background: #FDF9F0; position: relative; overflow: hidden; }
+  .contact-bg {
+    position: absolute; top: 0; right: 0; width: 800px; height: 800px;
+    z-index: 0; pointer-events: none;
+  }
+  .contact-bg svg { width: 100%; height: 100%; }
+  .contact-grid {
+    position: relative; z-index: 2; padding: 100px 48px 60px;
+    display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px;
+  }
+  .contact-h1 { font-size: 88px; line-height: 0.95; letter-spacing: -0.035em; }
+  .contact-h1 em { font-style: italic; color: #1E4A8C; }
+  .contact-tagline { font-size: 11px; letter-spacing: 0.15em; color: #5A8C7B; margin-bottom: 16px; }
+  .contact-p { font-size: 17px; color: #3A4D5C; margin-top: 32px; line-height: 1.7; max-width: 460px; }
+  .contact-methods-label { font-size: 11px; color: #5A8C7B; letter-spacing: 0.15em; margin-bottom: 24px; font-family: "JetBrains Mono", monospace; margin-top: 64px; }
+  .contact-method {
+    display: flex; align-items: center; gap: 16px;
+    color: #1A2E3D; text-decoration: none; margin-bottom: 20px;
+  }
+  .contact-method-icon {
+    width: 44px; height: 44px; border-radius: 999px;
+    background: #FFFFFF; border: 1px solid rgba(26,46,61,0.1);
+    display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+  }
+  .contact-method-icon.dark { background: #1A2E3D; color: #F5C977; border-color: transparent; }
+  .contact-method-label { font-size: 12px; color: #5A8C7B; font-family: "Geist", sans-serif; }
+  .contact-method-val { font-size: 22px; font-family: "Newsreader", serif; margin-top: 2px; }
+  .contact-avail-card {
+    margin-top: 64px; padding: 24px; background: #FFFFFF;
+    border-radius: 20px; border: 1px solid rgba(26,46,61,0.08);
+  }
+  .contact-avail-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .contact-avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #5A8C7B; box-shadow: 0 0 0 4px rgba(90,140,123,0.2); }
+  .contact-avail-status { font-size: 13px; font-weight: 500; font-family: "Geist", sans-serif; }
+  .contact-avail-p { font-size: 13px; color: #3A4D5C; line-height: 1.6; font-family: "Geist", sans-serif; }
+  .contact-form {
+    background: #FFFFFF; border-radius: 24px; padding: 40px;
+    box-shadow: 0 1px 0 rgba(26,46,61,0.04), 0 24px 64px rgba(26,46,61,0.06);
+  }
+  .form-title { font-size: 28px; letter-spacing: -0.02em; font-family: "Newsreader", serif; margin-bottom: 8px; }
+  .form-hint { font-size: 13px; color: #5A6B7A; margin-bottom: 32px; font-family: "Geist", sans-serif; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-top: 16px; }
+  .form-group:first-child { margin-top: 0; }
+  .form-label {
+    font-size: 10px; color: #5A8C7B; letter-spacing: 0.1em;
+    text-transform: uppercase; display: block; margin-bottom: 8px;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .form-input, .form-textarea {
+    width: 100%; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid rgba(26,46,61,0.15); font-size: 14px;
+    background: #FDF9F0; font-family: "Geist", sans-serif; color: #1A2E3D;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus, .form-textarea:focus { outline: none; border-color: #1E4A8C; }
+  .form-textarea { resize: vertical; }
+  .form-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .form-chip {
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    font-family: "Geist", sans-serif; transition: all 0.15s;
+  }
+  .form-chip.active { background: #1A2E3D; color: #FDF9F0; border: none; }
+  .form-chip.inactive { border: 1px solid rgba(26,46,61,0.15); background: transparent; color: #1A2E3D; }
+  .form-chip.inactive:hover { background: rgba(26,46,61,0.04); }
+  .form-chip.service-active { background: rgba(30,74,140,0.08); color: #1E4A8C; border: 1px solid rgba(30,74,140,0.2); }
+  .form-consent {
+    margin-top: 24px; padding: 16px; background: #FDF9F0;
+    border-radius: 12px; display: flex; align-items: flex-start; gap: 12px;
+  }
+  .form-consent span { font-size: 12px; color: #3A4D5C; line-height: 1.5; font-family: "Geist", sans-serif; }
+  .btn-submit {
+    margin-top: 24px; width: 100%; background: #1A2E3D; color: #FDF9F0;
+    padding: 20px 0; border: none; border-radius: 999px; font-size: 15px;
+    letter-spacing: 0.02em; font-weight: 500; cursor: pointer;
+    font-family: "Geist", sans-serif; transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn-submit:hover { transform: translateY(-2px); }
+  .contact-footer-bar {
+    position: relative; z-index: 2; padding: 48px;
+    border-top: 1px solid rgba(26,46,61,0.08);
+    display: flex; justify-content: space-between; align-items: center; margin-top: 40px;
+  }
+  .footer-copy { font-size: 12px; color: rgba(26,46,61,0.55); font-family: "Geist", sans-serif; }
+  .footer-links-row { display: flex; gap: 24px; font-size: 12px; color: rgba(26,46,61,0.55); font-family: "Geist", sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE: HOME -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <svg viewBox="0 0 1440 920" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="sunC" cx="78%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#FFE9B8" />
+            <stop offset="35%" stop-color="#F5C977" />
+            <stop offset="70%" stop-color="#E89B5B" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="#FDF9F0" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="skyC" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#E5EFF7" />
+            <stop offset="60%" stop-color="#FDF9F0" />
+            <stop offset="100%" stop-color="#FDF9F0" />
+          </linearGradient>
+          <radialGradient id="leafC" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#B8D4B0" />
+            <stop offset="100%" stop-color="#7AA478" />
+          </radialGradient>
+          <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" />
+            <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.06 0" />
+          </filter>
+        </defs>
+        <rect width="1440" height="920" fill="url(#skyC)" />
+        <circle cx="1120" cy="380" r="380" fill="url(#sunC)" />
+        <circle cx="1120" cy="380" r="220" fill="#F5C977" opacity="0.4" />
+        <circle cx="1120" cy="380" r="120" fill="#FFE9B8" opacity="0.7" />
+        <path d="M -80 720 Q 100 550, 320 600 Q 540 660, 680 540 Q 820 420, 980 540 Q 1140 660, 1280 600 Q 1440 540, 1520 720 L 1520 920 L -80 920 Z" fill="url(#leafC)" opacity="0.85" />
+        <path d="M -80 800 Q 200 700, 480 760 Q 760 820, 1040 740 Q 1320 660, 1520 800 L 1520 920 L -80 920 Z" fill="#5A8C7B" opacity="0.7" />
+        <ellipse cx="240" cy="280" rx="180" ry="60" fill="#F5C977" opacity="0.18" transform="rotate(-12 240 280)" />
+        <rect width="1440" height="920" fill="url(#grain)" opacity="0.5" />
+      </svg>
+    </div>
+
+    <header class="hero-header">
+      <a class="logo" href="#" onclick="showPage('home'); return false;">
+        <div class="logo-circle"></div>
+        <div class="display logo-text">Ponthieu <em>Digital</em></div>
+      </a>
+      <nav class="glass ui site-nav">
+        <li class="active" onclick="showPage('home')">Accueil</li>
+        <li onclick="showPage('services')">Services</li>
+        <li>Réalisations</li>
+        <li>À propos</li>
+        <li>Témoignages</li>
+        <li onclick="showPage('contact')">Contact</li>
+      </nav>
+      <button class="btn-cta" onclick="showPage('contact')">Réserver un appel →</button>
+    </header>
+
+    <div class="hero-content">
+      <div class="glass hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="ui">Studio indépendant — accompagnement humain</span>
+      </div>
+      <h1 class="display hero-h1">
+        Le site web<br>
+        que votre <span class="blue">cabinet</span><br>
+        mérite, <span class="ochre">enfin.</span>
+      </h1>
+      <p class="ui hero-p">
+        Sites internet sur mesure et systèmes d'automatisation pour avocats, médecins, notaires et experts-comptables. Design pensé, parcours travaillé, résultats mesurés.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('contact')">Réserver un appel découverte →</button>
+        <button class="btn-secondary">Voir mes réalisations</button>
+      </div>
+      <div class="hero-trust">
+        <div class="glass trust-card">
+          <div class="trust-avatars">
+            <div class="trust-avatar" style="background:#1E4A8C;"></div>
+            <div class="trust-avatar" style="background:#5A8C7B;"></div>
+            <div class="trust-avatar" style="background:#E89B5B;"></div>
+            <div class="trust-avatar" style="background:#C97B3F;"></div>
+          </div>
+          <div>
+            <div class="ui trust-label">74 cabinets accompagnés</div>
+            <div class="ui trust-stars">★★★★★ 4.9/5 sur 62 avis</div>
+          </div>
+        </div>
+        <div class="glass ui trust-avail">
+          <div class="avail-dot"></div>
+          Disponible — Mars / Avril 2026
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <div class="logos-bar" data-reveal>
+    <span class="mono logos-label">ILS M'ONT FAIT CONFIANCE —</span>
+    <span class="logo-item-serif">Cabinet Marchand</span>
+    <span class="logo-item-sans">DR. LAURENS</span>
+    <span class="logo-item-serif">Étude Vauthier</span>
+    <span class="logo-item-sans">FIDUCIAIRE LEROY</span>
+    <span class="logo-item-serif">Maître Aubry</span>
+    <span class="logo-item-sans">CABINET VASSEUR</span>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services-section">
+    <div class="services-header">
+      <div>
+        <div class="mono services-tagline" data-reveal>● CE QUE J'APPORTE À VOTRE CABINET</div>
+        <h2 class="display services-h2" data-reveal data-delay="1">Plus de visibilité,<br><em>plus de clients</em>, moins de soucis.</h2>
+      </div>
+      <p class="ui services-sub" data-reveal data-delay="2">Tout est sur mesure, pensé pour votre métier et vos clients. Vous gardez le téléphone qui sonne — je m'occupe du reste.</p>
+    </div>
+    <div class="services-grid">
+      <!-- Card 1 — span 2, big -->
+      <div class="service-card" style="grid-column:span 2; background:#FFE9B8; min-height:320px;" data-reveal data-delay="1">
+        <div>
+          <div class="service-card-icon">
+            <div style="width:22px;height:22px;border-radius:50%;background:#E89B5B;"></div>
+          </div>
+          <h3 class="display service-card-title big">Un site qui vous ressemble</h3>
+          <p class="ui service-card-desc">Conçu sur mesure pour votre cabinet — pas un modèle recyclé. Vos clients reconnaissent immédiatement votre sérieux et votre approche, avant même de vous appeler.</p>
+        </div>
+        <div class="service-card-footer">
+          <span class="tag">↳ Sur mesure · 100% unique</span>
+          <span>En savoir plus →</span>
+        </div>
+      </div>
+      <!-- Card 2 — span 2 -->
+      <div class="service-card" style="grid-column:span 2; background:#E5EFF7; min-height:240px;" data-reveal data-delay="2">
+        <div>
+          <div class="service-card-icon">
+            <div style="width:18px;height:18px;background:#1E4A8C;"></div>
+          </div>
+          <h3 class="display service-card-title">Visible sur Google</h3>
+          <p class="ui service-card-desc">Vos futurs clients vous cherchent : « avocat divorce Paris », « comptable Lyon ». Je fais en sorte qu'ils vous trouvent en premier, naturellement.</p>
+        </div>
+        <div class="service-card-footer">
+          <span class="tag">↳ Référencement inclus</span>
+          <span>En savoir plus →</span>
+        </div>
+      </div>
+      <!-- Card 3 — span 2 -->
+      <div class="service-card" style="grid-column:span 2; background:#D6E8D2; min-height:240px;" data-reveal data-delay="3">
+        <div>
+          <div class="service-card-icon">
+            <div style="width:22px;height:22px;border-radius:50%;border:2px solid #5A8C7B;"></div>
+          </div>
+          <h3 class="display service-card-title">Plus de demandes entrantes</h3>
+          <p class="ui service-card-desc">Un parcours pensé pour rassurer et donner envie de prendre contact. Vos visiteurs ne repartent plus sans avoir laissé un message ou pris rendez-vous.</p>
+        </div>
+        <div class="service-card-footer">
+          <span class="tag">↳ RDV pris en 1 clic</span>
+          <span>En savoir plus →</span>
+        </div>
+      </div>
+      <!-- Card 4 — span 3 -->
+      <div class="service-card" style="grid-column:span 3; background:#F5C977; min-height:260px;" data-reveal data-delay="2">
+        <div>
+          <div class="service-card-icon">
+            <div style="font-size:22px;color:#1A2E3D;">↗</div>
+          </div>
+          <h3 class="display service-card-title">L'administratif qui se gère seul</h3>
+          <p class="ui service-card-desc">Prise de rendez-vous, confirmations, rappels, signature à distance — automatisés. Vous gagnez plusieurs heures chaque semaine pour vos clients, pas pour votre boîte mail.</p>
+        </div>
+        <div class="service-card-footer">
+          <span class="tag">↳ Du temps rendu à votre métier</span>
+          <span>En savoir plus →</span>
+        </div>
+      </div>
+      <!-- Card 5 — span 3, dark -->
+      <div class="service-card" style="grid-column:span 3; background:#1E4A8C; color:#FDF9F0; min-height:260px;" data-reveal data-delay="3">
+        <div>
+          <div class="service-card-icon dark">
+            <div class="star-shape"></div>
+          </div>
+          <h3 class="display service-card-title">Un accompagnement humain, sur la durée</h3>
+          <p class="ui service-card-desc dark">Vous ne restez jamais seul devant votre site. Je suis là pour les modifications, les conseils, les questions — un seul interlocuteur, joignable, qui connaît votre dossier.</p>
+        </div>
+        <div class="service-card-footer dark">
+          <span class="tag gold">↳ Un partenaire, pas un prestataire</span>
+          <span>En savoir plus →</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO MOSAIC -->
+  <section class="portfolio-section">
+    <div class="portfolio-section-bg"></div>
+    <div class="portfolio-header">
+      <div>
+        <div class="mono portfolio-tagline" data-reveal>● RÉALISATIONS · 2024-2026</div>
+        <h2 class="display portfolio-h2" data-reveal data-delay="1">Quelques cabinets,<br><em>autant d'histoires.</em></h2>
+      </div>
+      <button class="btn-outlined" data-reveal data-delay="2">Toutes les réalisations →</button>
+    </div>
+    <div class="portfolio-masonry">
+      <!-- Item 1 -->
+      <div class="portfolio-item" data-reveal data-delay="1">
+        <div class="portfolio-card" style="height:380px;background:#1E4A8C;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#1E4A8C;">cabinetmarchand.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Cabinet Marchand</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Cabinet</span><span class="mockup-nav-item">Équipe</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:36px;">Défendre.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(30,74,140,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#1E4A8C;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">AVOCATS</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Cabinet Marchand</div><div class="portfolio-item-sub">Avocats — Affaires</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 2 -->
+      <div class="portfolio-item" data-reveal data-delay="2">
+        <div class="portfolio-card" style="height:280px;background:#5A8C7B;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#5A8C7B;">drlaurens.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Dr. Élise Laurens</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Cabinet</span><span class="mockup-nav-item">Soins</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:26px;">Confiance.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(90,140,123,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#5A8C7B;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">MÉDECINE</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Dr. Élise Laurens</div><div class="portfolio-item-sub">Médecine esthétique</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 3 -->
+      <div class="portfolio-item" data-reveal data-delay="3">
+        <div class="portfolio-card" style="height:440px;background:#E89B5B;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#E89B5B;">etudevauthier.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Étude Vauthier</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Étude</span><span class="mockup-nav-item">Notaires</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:32px;">L'écrit qui engage.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(232,155,91,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#E89B5B;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">NOTARIAT</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Étude Vauthier</div><div class="portfolio-item-sub">Notariat — Lyon</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 4 -->
+      <div class="portfolio-item" data-reveal data-delay="4">
+        <div class="portfolio-card" style="height:320px;background:#1A2E3D;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#1A2E3D;">fiduciaireleroy.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Fiduciaire Leroy</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Cabinet</span><span class="mockup-nav-item">Équipe</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:26px;">Comptes clairs.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(26,46,61,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#1A2E3D;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">COMPTA</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Fiduciaire Leroy</div><div class="portfolio-item-sub">Comptabilité</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 5 -->
+      <div class="portfolio-item" data-reveal data-delay="1">
+        <div class="portfolio-card" style="height:360px;background:#C97B3F;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#C97B3F;">maitreaubry.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Maître Aubry</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Cabinet</span><span class="mockup-nav-item">Expertise</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:26px;">Écouter, conseiller.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(201,123,63,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#C97B3F;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">AVOCATS</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Maître Aubry</div><div class="portfolio-item-sub">Droit de la famille</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 6 -->
+      <div class="portfolio-item" data-reveal data-delay="2">
+        <div class="portfolio-card" style="height:240px;background:#7BA4C9;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#7BA4C9;">cabinetvaseur.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Cabinet Vasseur</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Cabinet</span><span class="mockup-nav-item">Soins</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:18px;">Le geste juste.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(123,164,201,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#7BA4C9;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">SANTÉ</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Cabinet Vasseur</div><div class="portfolio-item-sub">Ostéopathe D.O.</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 7 -->
+      <div class="portfolio-item" data-reveal data-delay="3">
+        <div class="portfolio-card" style="height:400px;background:#7AA478;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#7AA478;">etudeBoreal.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Étude Boréal</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Étude</span><span class="mockup-nav-item">Notaires</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:30px;">Trois générations.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(122,164,120,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#7AA478;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">NOTARIAT</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Étude Boréal</div><div class="portfolio-item-sub">Notaires — Bordeaux</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+      <!-- Item 8 -->
+      <div class="portfolio-item" data-reveal data-delay="4">
+        <div class="portfolio-card" style="height:300px;background:#F5C977;">
+          <div class="portfolio-mockup">
+            <div class="mockup-tabs">
+              <div class="mockup-dot"></div><div class="mockup-dot"></div><div class="mockup-dot"></div>
+              <div class="mockup-url" style="color:#C97B3F;">drpommier.fr</div>
+            </div>
+            <div class="mockup-body">
+              <div class="mockup-name-row">
+                <div class="mockup-name">Dr. Henri Pommier</div>
+                <div class="mockup-nav-items"><span class="mockup-nav-item">Cabinet</span><span class="mockup-nav-item">Spécialité</span><span class="mockup-nav-item">Contact</span></div>
+              </div>
+              <div class="mockup-headline">
+                <div class="mockup-word" style="font-size:22px;">Au cœur du soin.</div>
+              </div>
+              <div class="mockup-cta">
+                <div class="mockup-cta-bar" style="background:rgba(201,123,63,0.13);"></div>
+                <div class="mockup-cta-btn" style="background:#C97B3F;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="portfolio-tag">MÉDECINE</div>
+        </div>
+        <div class="portfolio-item-meta">
+          <div><div class="portfolio-item-title">Dr. Henri Pommier</div><div class="portfolio-item-sub">Cardiologue — Neuilly</div></div>
+          <div class="portfolio-arrow">↗</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials-section">
+    <div class="mono testimonials-tagline" data-reveal>● TÉMOIGNAGES</div>
+    <h2 class="display testimonials-h2" data-reveal data-delay="1">Ce qu'en disent les <em>cabinets</em> qui m'ont fait confiance.</h2>
+    <div class="testimonials-grid">
+      <article class="testimonial-card big" data-reveal data-delay="1">
+        <div>
+          <div class="stars"><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span></div>
+          <p class="testimonial-quote big">"Gabriel a su traduire l'identité de notre cabinet — la rigueur et l'écoute — sans tomber dans les codes attendus de la profession. Le site est une vraie pièce d'orfèvrerie, et le retour de nos clients est unanime."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#1E4A8C,#1E4A8Caa);"></div>
+          <div><div class="author-name">Maître Hélène Marchand</div><div class="author-role">Avocate associée — Marchand & Associés</div></div>
+        </div>
+      </article>
+      <article class="testimonial-card" data-reveal data-delay="2">
+        <div>
+          <div class="stars"><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span></div>
+          <p class="testimonial-quote">"Trois mois après la mise en ligne, mes nouvelles consultations ont presque doublé. Et je n'ai plus à expliquer mon approche — le site le fait pour moi."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#5A8C7B,#5A8C7Baa);"></div>
+          <div><div class="author-name">Dr. Élise Laurens</div><div class="author-role">Médecine esthétique, Paris 8</div></div>
+        </div>
+      </article>
+      <article class="testimonial-card" data-reveal data-delay="3">
+        <div>
+          <div class="stars"><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span></div>
+          <p class="testimonial-quote">"Un travail de précision, une vraie écoute, un rendu à la hauteur d'une étude qui existe depuis 1947. Je recommande sans réserve."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#E89B5B,#E89B5Baa);"></div>
+          <div><div class="author-name">Maître Pierre Vauthier</div><div class="author-role">Notaire, Étude Vauthier</div></div>
+        </div>
+      </article>
+      <article class="testimonial-card" data-reveal data-delay="2">
+        <div>
+          <div class="stars"><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span></div>
+          <p class="testimonial-quote">"Au-delà du site, c'est toute notre organisation qui s'est fluidifiée. Le booking automatique nous fait gagner six heures par semaine."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#7AA478,#7AA478aa);"></div>
+          <div><div class="author-name">Cabinet Vasseur</div><div class="author-role">Ostéopathie D.O.</div></div>
+        </div>
+      </article>
+      <article class="testimonial-card" data-reveal data-delay="3">
+        <div>
+          <div class="stars"><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span></div>
+          <p class="testimonial-quote">"On voulait un site qui ne ressemble à aucun autre cabinet comptable. Mission accomplie — et nos clients nous le disent."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#C97B3F,#C97B3Faa);"></div>
+          <div><div class="author-name">Marc Leroy</div><div class="author-role">Fiduciaire Leroy</div></div>
+        </div>
+      </article>
+      <article class="testimonial-card" data-reveal data-delay="4">
+        <div>
+          <div class="stars"><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span><span class="star-shape"></span></div>
+          <p class="testimonial-quote">"Disponible, précis, à l'écoute. Six mois après, Gabriel répond toujours dans la journée à mes questions."</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#1A2E3D,#1A2E3Daa);"></div>
+          <div><div class="author-name">Maître J. Aubry</div><div class="author-role">Droit de la famille</div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-bg-glow"></div>
+    <div class="about-grid">
+      <div class="about-portrait" data-reveal>
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="portC" cx="50%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#FFE9B8" />
+              <stop offset="60%" stop-color="#E89B5B" />
+              <stop offset="100%" stop-color="#1A2E3D" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#portC)" />
+          <circle cx="200" cy="180" r="70" fill="#1A2E3D" opacity="0.2" />
+          <ellipse cx="200" cy="380" rx="140" ry="100" fill="#1A2E3D" opacity="0.25" />
+        </svg>
+        <div class="about-portrait-label">GABRIEL PONTHIEU<br>FONDATEUR · PARIS</div>
+      </div>
+      <div>
+        <div class="mono about-tagline" data-reveal data-delay="1">● À PROPOS</div>
+        <h2 class="display about-h2" data-reveal data-delay="2">Vous parlez à la <em>personne</em> qui dessine et qui code.</h2>
+        <p class="ui about-p" data-reveal data-delay="3">
+          Je suis Gabriel Ponthieu — designer et développeur indépendant, basé à Paris. Depuis six ans, j'aide les professions de service à se doter d'une présence en ligne fidèle à leur métier.<br><br>
+          Pas d'agence, pas de chef de projet intermédiaire, pas de junior derrière le rideau. Une méthode rigoureuse, un seul interlocuteur, un livrable à la hauteur.
+        </p>
+        <div class="about-stats" data-reveal data-delay="4">
+          <div><div class="stat-num">74</div><div class="ui stat-label">cabinets accompagnés</div></div>
+          <div><div class="stat-num">06</div><div class="ui stat-label">années d'exercice</div></div>
+          <div><div class="stat-num">4.9/5</div><div class="ui stat-label">satisfaction</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-bg">
+      <svg viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="ctaC" cx="50%" cy="100%" r="80%">
+            <stop offset="0%" stop-color="#F5C977" />
+            <stop offset="50%" stop-color="#FFE9B8" stop-opacity="0.5" />
+            <stop offset="100%" stop-color="#FDF9F0" />
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="600" fill="url(#ctaC)" />
+      </svg>
+    </div>
+    <div class="cta-content" data-reveal>
+      <div class="mono cta-tagline">● PROCHAINE ÉTAPE</div>
+      <h2 class="display cta-h2">Et si on en <em>parlait</em>&nbsp;?</h2>
+      <p class="ui cta-p">Trente minutes au téléphone, sans engagement.<br>Vous me racontez votre cabinet, je vous dis si je peux vous aider.</p>
+      <div class="cta-btns">
+        <button class="btn-cta-final" onclick="showPage('contact')">Réserver un appel →</button>
+        <button class="btn-cta-email">contact@ponthieu.fr</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <div class="footer-logo-circle"></div>
+      <div class="display footer-logo-text">Ponthieu <em>Digital</em></div>
+    </div>
+    <div class="ui footer-links">
+      <span>contact@ponthieu.fr</span>
+      <span>+33 6 00 00 00 00</span>
+      <span>LinkedIn ↗</span>
+      <span>Mentions légales</span>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE: SERVICES -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <header class="site-header">
+    <a class="logo" href="#" onclick="showPage('home'); return false;">
+      <div class="logo-circle"></div>
+      <div class="display logo-text">Ponthieu <em>Digital</em></div>
+    </a>
+    <nav class="glass ui site-nav">
+      <li onclick="showPage('home')">Accueil</li>
+      <li class="active" onclick="showPage('services')">Services</li>
+      <li>Réalisations</li>
+      <li>À propos</li>
+      <li>Témoignages</li>
+      <li onclick="showPage('contact')">Contact</li>
+    </nav>
+    <button class="btn-cta" onclick="showPage('contact')">Réserver un appel →</button>
+  </header>
+
+  <!-- HERO -->
+  <section class="services-hero">
+    <div>
+      <div class="mono services-tagline">● SERVICES — VUE DÉTAILLÉE</div>
+      <h1 class="display services-hero-h1">Une <em class="blue">méthode</em>,<br>cinq prestations,<br><em class="ochre">aucun compromis.</em></h1>
+    </div>
+    <div class="services-hero-right">
+      <p class="ui services-hero-p">Voici en détail ce que je propose. Chaque prestation se commande seule ou s'intègre dans un projet plus large. Tarifs transparents, délais tenus, livrables précis.</p>
+      <div class="services-meta">
+        <div><div class="meta-key">DÉLAI</div><div class="display meta-val">4-6 sem.</div></div>
+        <div><div class="meta-key">GARANTIE</div><div class="display meta-val">30 jours</div></div>
+        <div><div class="meta-key">SUIVI</div><div class="display meta-val">12 mois</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE ROWS -->
+  <section class="services-detail">
+
+    <div class="service-row" data-reveal>
+      <div class="display service-row-num" style="color:#1E4A8C;">01</div>
+      <div>
+        <h3 class="display service-row-title">Site vitrine sur mesure</h3>
+        <p class="ui service-row-desc">La fondation. Un site qui présente votre cabinet avec la rigueur qu'il mérite, sur tous les écrans, et qui transforme le visiteur en client.</p>
+      </div>
+      <div>
+        <div class="includes-label">CE QUI EST INCLUS</div>
+        <ul class="includes-list">
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">Audit de l'existant et benchmark concurrence</span></li>
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">Architecture et arborescence sur mesure</span></li>
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">Wireframes + maquettes haute fidélité</span></li>
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">Développement responsive (mobile-first)</span></li>
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">CMS éditable (vous gardez la main)</span></li>
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">Hébergement, certificat SSL, nom de domaine</span></li>
+          <li><span class="dash" style="color:#1E4A8C;">—</span><span class="text">Formation à la prise en main (1h)</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-label">TARIF</div>
+        <div class="display price-val">À partir de 3 800 €</div>
+        <div class="price-delay-label">DÉLAI</div>
+        <div class="display price-delay-val">4 à 5 semaines</div>
+        <button class="btn-devis" style="background:#1E4A8C;" onclick="showPage('contact')">Demander un devis →</button>
+      </div>
+    </div>
+
+    <div class="service-row" data-reveal>
+      <div class="display service-row-num" style="color:#E89B5B;">02</div>
+      <div>
+        <h3 class="display service-row-title">Direction artistique</h3>
+        <p class="ui service-row-desc">Avant tout site, il faut une identité. Système typographique, palette de couleur, photographie, ton. La signature visuelle qui vous distingue.</p>
+      </div>
+      <div>
+        <div class="includes-label">CE QUI EST INCLUS</div>
+        <ul class="includes-list">
+          <li><span class="dash" style="color:#E89B5B;">—</span><span class="text">Atelier de positionnement (2h)</span></li>
+          <li><span class="dash" style="color:#E89B5B;">—</span><span class="text">Moodboard et orientations visuelles</span></li>
+          <li><span class="dash" style="color:#E89B5B;">—</span><span class="text">Système typographique et palette</span></li>
+          <li><span class="dash" style="color:#E89B5B;">—</span><span class="text">Direction photographique / iconographique</span></li>
+          <li><span class="dash" style="color:#E89B5B;">—</span><span class="text">Charte d'usage (PDF + Figma)</span></li>
+          <li><span class="dash" style="color:#E89B5B;">—</span><span class="text">2 itérations majeures</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-label">TARIF</div>
+        <div class="display price-val">À partir de 1 600 €</div>
+        <div class="price-delay-label">DÉLAI</div>
+        <div class="display price-delay-val">2 à 3 semaines</div>
+        <button class="btn-devis" style="background:#E89B5B;" onclick="showPage('contact')">Demander un devis →</button>
+      </div>
+    </div>
+
+    <div class="service-row" data-reveal>
+      <div class="display service-row-num" style="color:#5A8C7B;">03</div>
+      <div>
+        <h3 class="display service-row-title">Automatisation & systèmes</h3>
+        <p class="ui service-row-desc">Réservation en ligne, signature électronique, relances email, CRM, intégrations comptables. Votre administratif tourne sans vous.</p>
+      </div>
+      <div>
+        <div class="includes-label">CE QUI EST INCLUS</div>
+        <ul class="includes-list">
+          <li><span class="dash" style="color:#5A8C7B;">—</span><span class="text">Cartographie de vos processus actuels</span></li>
+          <li><span class="dash" style="color:#5A8C7B;">—</span><span class="text">Intégration prise de RDV (Calendly, Cal.com)</span></li>
+          <li><span class="dash" style="color:#5A8C7B;">—</span><span class="text">CRM léger (Notion, Airtable, HubSpot)</span></li>
+          <li><span class="dash" style="color:#5A8C7B;">—</span><span class="text">Workflows email (relances, confirmations)</span></li>
+          <li><span class="dash" style="color:#5A8C7B;">—</span><span class="text">Signature électronique (Yousign, DocuSign)</span></li>
+          <li><span class="dash" style="color:#5A8C7B;">—</span><span class="text">Documentation pour votre équipe</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-label">TARIF</div>
+        <div class="display price-val">À partir de 1 200 €</div>
+        <div class="price-delay-label">DÉLAI</div>
+        <div class="display price-delay-val">1 à 2 semaines</div>
+        <button class="btn-devis" style="background:#5A8C7B;" onclick="showPage('contact')">Demander un devis →</button>
+      </div>
+    </div>
+
+    <div class="service-row" data-reveal>
+      <div class="display service-row-num" style="color:#C97B3F;">04</div>
+      <div>
+        <h3 class="display service-row-title">Optimisation conversion</h3>
+        <p class="ui service-row-desc">Votre site existe déjà mais ne convertit pas assez ? Audit, plan d'action, tests A/B, refonte de pages clés.</p>
+      </div>
+      <div>
+        <div class="includes-label">CE QUI EST INCLUS</div>
+        <ul class="includes-list">
+          <li><span class="dash" style="color:#C97B3F;">—</span><span class="text">Audit UX & analyse comportementale</span></li>
+          <li><span class="dash" style="color:#C97B3F;">—</span><span class="text">Recommandations priorisées (impact / effort)</span></li>
+          <li><span class="dash" style="color:#C97B3F;">—</span><span class="text">Réécriture des pages clés</span></li>
+          <li><span class="dash" style="color:#C97B3F;">—</span><span class="text">Tests A/B sur 4 semaines</span></li>
+          <li><span class="dash" style="color:#C97B3F;">—</span><span class="text">Rapport d'impact mesuré</span></li>
+          <li><span class="dash" style="color:#C97B3F;">—</span><span class="text">Plan d'action 6 mois</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-label">TARIF</div>
+        <div class="display price-val">À partir de 2 200 €</div>
+        <div class="price-delay-label">DÉLAI</div>
+        <div class="display price-delay-val">3 à 4 semaines</div>
+        <button class="btn-devis" style="background:#C97B3F;" onclick="showPage('contact')">Demander un devis →</button>
+      </div>
+    </div>
+
+    <div class="service-row" data-reveal>
+      <div class="display service-row-num" style="color:#7AA478;">05</div>
+      <div>
+        <h3 class="display service-row-title">Accompagnement annuel</h3>
+        <p class="ui service-row-desc">Une fois en ligne, votre site doit vivre. Mises à jour, conseils, évolutions, monitoring. Un partenaire sur la durée — pas un dossier qu'on referme.</p>
+      </div>
+      <div>
+        <div class="includes-label">CE QUI EST INCLUS</div>
+        <ul class="includes-list">
+          <li><span class="dash" style="color:#7AA478;">—</span><span class="text">Maintenance technique mensuelle</span></li>
+          <li><span class="dash" style="color:#7AA478;">—</span><span class="text">Mises à jour de contenu (4h/mois)</span></li>
+          <li><span class="dash" style="color:#7AA478;">—</span><span class="text">Monitoring uptime + sécurité</span></li>
+          <li><span class="dash" style="color:#7AA478;">—</span><span class="text">Bilan trimestriel + axes d'évolution</span></li>
+          <li><span class="dash" style="color:#7AA478;">—</span><span class="text">Réponse &lt; 24h ouvrées</span></li>
+          <li><span class="dash" style="color:#7AA478;">—</span><span class="text">Évolutions prioritaires</span></li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-label">TARIF</div>
+        <div class="display price-val">À partir de 280 €/mois</div>
+        <div class="price-delay-label">ENGAGEMENT</div>
+        <div class="display price-delay-val">Annuel</div>
+        <button class="btn-devis" style="background:#7AA478;" onclick="showPage('contact')">Demander un devis →</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="mono process-tagline" data-reveal>● MA MÉTHODE</div>
+    <h2 class="display process-h2" data-reveal data-delay="1">Comment se passe un projet, de l'appel à la <em>mise en ligne.</em></h2>
+    <div class="process-grid">
+      <div class="process-step" data-reveal data-delay="1">
+        <div class="display process-num">01</div>
+        <h3 class="display process-title">Appel découverte</h3>
+        <p class="ui process-desc">Trente minutes pour comprendre votre cabinet, vos enjeux, vos objectifs.</p>
+        <div class="mono process-dur">30 MIN · GRATUIT</div>
+      </div>
+      <div class="process-step" data-reveal data-delay="2">
+        <div class="display process-num">02</div>
+        <h3 class="display process-title">Cadrage & devis</h3>
+        <p class="ui process-desc">Document de cadrage, planning, devis ferme. Pas de mauvaise surprise.</p>
+        <div class="mono process-dur">5 JOURS</div>
+      </div>
+      <div class="process-step" data-reveal data-delay="3">
+        <div class="display process-num">03</div>
+        <h3 class="display process-title">Direction artistique</h3>
+        <p class="ui process-desc">Moodboards, premières maquettes, validation de la direction.</p>
+        <div class="mono process-dur">1-2 SEMAINES</div>
+      </div>
+      <div class="process-step" data-reveal data-delay="4">
+        <div class="display process-num">04</div>
+        <h3 class="display process-title">Conception & dev</h3>
+        <p class="ui process-desc">Design final, intégration, contenu, tests sur tous les écrans.</p>
+        <div class="mono process-dur">2-3 SEMAINES</div>
+      </div>
+      <div class="process-step" data-reveal data-delay="5">
+        <div class="display process-num">05</div>
+        <h3 class="display process-title">Mise en ligne</h3>
+        <p class="ui process-desc">Recette, formation, lancement. Et le suivi continue.</p>
+        <div class="mono process-dur">2 JOURS + 12 MOIS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="faq-grid">
+      <div>
+        <div class="mono faq-left-tagline" data-reveal>● QUESTIONS FRÉQUENTES</div>
+        <h2 class="display faq-h2" data-reveal data-delay="1">Avant de <em>m'écrire</em>.</h2>
+        <p class="ui faq-contact-hint">Une autre question ? <a href="#" onclick="showPage('contact'); return false;">contact@ponthieu.fr</a></p>
+      </div>
+      <div>
+        <details data-reveal>
+          <summary><span class="display faq-q">Combien de temps prend un projet complet ?</span><span class="faq-icon">+</span></summary>
+          <p class="ui faq-a">Quatre à six semaines pour un site vitrine sur mesure, à partir du jour où vous validez le devis. Les sites complexes avec automatisation peuvent demander deux semaines de plus.</p>
+        </details>
+        <details data-reveal>
+          <summary><span class="display faq-q">Travaillez-vous avec des cabinets en région ?</span><span class="faq-icon">+</span></summary>
+          <p class="ui faq-a">Oui, à distance. Sur les six dernières années, j'ai accompagné des cabinets dans treize villes différentes. Tout se passe en visio + un déplacement éventuel pour les projets &gt;10k€.</p>
+        </details>
+        <details data-reveal>
+          <summary><span class="display faq-q">Que se passe-t-il après la mise en ligne ?</span><span class="faq-icon">+</span></summary>
+          <p class="ui faq-a">Trente jours de retouches inclus. Au-delà, je propose un forfait d'accompagnement annuel ou je facture à la prestation. Vous restez libre.</p>
+        </details>
+        <details data-reveal>
+          <summary><span class="display faq-q">Qui est propriétaire du site ?</span><span class="faq-icon">+</span></summary>
+          <p class="ui faq-a">Vous, sans aucune ambiguïté. Le code, les designs, le nom de domaine, l'hébergement — tout vous appartient et reste accessible.</p>
+        </details>
+        <details data-reveal>
+          <summary><span class="display faq-q">Acceptez-vous les paiements échelonnés ?</span><span class="faq-icon">+</span></summary>
+          <p class="ui faq-a">Oui. 30% à la commande, 40% à la validation des maquettes, 30% à la mise en ligne. Pour les projets &gt;8k€, échelonnement sur 6 mois possible.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <div class="footer-logo-circle"></div>
+      <div class="display footer-logo-text">Ponthieu <em>Digital</em></div>
+    </div>
+    <div class="ui footer-links">
+      <span>contact@ponthieu.fr</span>
+      <span>+33 6 00 00 00 00</span>
+      <span>LinkedIn ↗</span>
+      <span>Mentions légales</span>
+    </div>
+  </footer>
+
+</div><!-- /page-services -->
+
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- PAGE: CONTACT -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <div class="contact-bg">
+    <svg viewBox="0 0 800 800">
+      <defs>
+        <radialGradient id="sunCT" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFE9B8" />
+          <stop offset="50%" stop-color="#F5C977" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#FDF9F0" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="500" cy="300" r="400" fill="url(#sunCT)" />
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#" onclick="showPage('home'); return false;">
+      <div class="logo-circle"></div>
+      <div class="display logo-text">Ponthieu <em>Digital</em></div>
+    </a>
+    <nav class="glass ui site-nav">
+      <li onclick="showPage('home')">Accueil</li>
+      <li onclick="showPage('services')">Services</li>
+      <li>Réalisations</li>
+      <li>À propos</li>
+      <li>Témoignages</li>
+      <li class="active" onclick="showPage('contact')">Contact</li>
+    </nav>
+    <button class="btn-cta" onclick="showPage('contact')">Réserver un appel →</button>
+  </header>
+
+  <section class="contact-grid">
+    <div>
+      <div class="mono contact-tagline" data-reveal>● ÉCRIVEZ-MOI</div>
+      <h1 class="display contact-h1" data-reveal data-delay="1">Parlons de<br>votre <em>cabinet.</em></h1>
+      <p class="ui contact-p" data-reveal data-delay="2">Décrivez-moi votre projet en quelques lignes. Je vous réponds dans les 24 heures ouvrées avec une première analyse.</p>
+      <div class="mono contact-methods-label">OU JOIGNEZ-MOI DIRECTEMENT</div>
+      <a class="contact-method" href="mailto:contact@ponthieu.fr">
+        <div class="contact-method-icon">✉</div>
+        <div><div class="contact-method-label">Email</div><div class="display contact-method-val">contact@ponthieu.fr</div></div>
+      </a>
+      <a class="contact-method" href="tel:+33600000000">
+        <div class="contact-method-icon">☎</div>
+        <div><div class="contact-method-label">Téléphone</div><div class="display contact-method-val">+33 6 00 00 00 00</div></div>
+      </a>
+      <a class="contact-method" href="#">
+        <div class="contact-method-icon dark">↗</div>
+        <div><div class="contact-method-label">Réservation directe</div><div class="display contact-method-val">cal.com/ponthieu</div></div>
+      </a>
+      <div class="contact-avail-card">
+        <div class="contact-avail-top">
+          <div class="contact-avail-dot"></div>
+          <span class="contact-avail-status">Disponible</span>
+        </div>
+        <p class="contact-avail-p">Prochain créneau de démarrage : <strong>mars 2026</strong>. Calendrier ouvert pour avril-juin.</p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <form class="contact-form" onsubmit="return false;" data-reveal data-delay="1">
+      <div class="display form-title">Démarrer un projet</div>
+      <p class="form-hint">Tous les champs avec * sont requis. Réponse sous 24h ouvrées.</p>
+
+      <div class="form-row">
+        <div>
+          <label class="form-label">Prénom *</label>
+          <input class="form-input" type="text" placeholder="Hélène">
+        </div>
+        <div>
+          <label class="form-label">Nom *</label>
+          <input class="form-input" type="text" placeholder="Marchand">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email professionnel *</label>
+        <input class="form-input" type="email" placeholder="h.marchand@cabinet-marchand.fr">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Cabinet / structure *</label>
+        <input class="form-input" type="text" placeholder="Marchand & Associés">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Profession *</label>
+        <div class="form-chips">
+          <span class="form-chip active" onclick="toggleChip(this)">Avocat</span>
+          <span class="form-chip inactive" onclick="toggleChip(this)">Médecin</span>
+          <span class="form-chip inactive" onclick="toggleChip(this)">Notaire</span>
+          <span class="form-chip inactive" onclick="toggleChip(this)">Comptable</span>
+          <span class="form-chip inactive" onclick="toggleChip(this)">Autre</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Quelle prestation vous intéresse ?</label>
+        <div class="form-chips">
+          <span class="form-chip service-active" onclick="toggleServiceChip(this)">Site vitrine</span>
+          <span class="form-chip inactive" onclick="toggleServiceChip(this)">Direction artistique</span>
+          <span class="form-chip inactive" onclick="toggleServiceChip(this)">Automatisation</span>
+          <span class="form-chip inactive" onclick="toggleServiceChip(this)">Optimisation</span>
+          <span class="form-chip inactive" onclick="toggleServiceChip(this)">Accompagnement</span>
+          <span class="form-chip inactive" onclick="toggleServiceChip(this)">Autre</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Décrivez votre projet *</label>
+        <textarea class="form-textarea" rows="5" placeholder="Refonte du site de notre cabinet (5 personnes). Nous voulons un site qui inspire confiance et qui présente notre approche en droit des affaires. Budget envisagé : 5-8k€."></textarea>
+      </div>
+
+      <div class="form-consent">
+        <input type="checkbox" checked>
+        <span>J'accepte que mes données soient utilisées pour me recontacter dans le cadre de cette demande. Aucune donnée n'est partagée avec des tiers.</span>
+      </div>
+
+      <button type="submit" class="btn-submit">Envoyer ma demande →</button>
+    </form>
+  </section>
+
+  <footer class="contact-footer-bar">
+    <div class="footer-copy">© Ponthieu Digital · Conçu et développé à Paris</div>
+    <div class="footer-links-row">
+      <span>Mentions légales</span>
+      <span>Confidentialité</span>
+      <span>LinkedIn ↗</span>
+    </div>
+  </footer>
+
+</div><!-- /page-contact -->
+
+
+<script>
+  function initReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.07, rootMargin: '0px 0px -32px 0px' });
+    document.querySelectorAll('.page.active [data-reveal]').forEach(el => {
+      el.classList.remove('revealed');
+      obs.observe(el);
+    });
+  }
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(initReveal, 50);
+  }
+
+  initReveal();
+
+  function toggleChip(el) {
+    const siblings = el.parentElement.querySelectorAll('.form-chip');
+    siblings.forEach(s => {
+      s.classList.remove('active');
+      s.classList.add('inactive');
+    });
+    el.classList.remove('inactive');
+    el.classList.add('active');
+  }
+
+  function toggleServiceChip(el) {
+    el.classList.toggle('service-active');
+    el.classList.toggle('inactive');
+  }
+</script>
+
+</body>
+</html>
